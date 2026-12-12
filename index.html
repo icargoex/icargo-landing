@@ -58,11 +58,15 @@ header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(-
 .plat{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .plat span{font-weight:700;font-size:17px;padding:10px 18px;border:1px solid var(--line);border-radius:6px;background:#fff}
 .stats{background:var(--gray)}
-.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;text-align:center}
+.stats .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 28px;text-align:center}
+.stats .wrap>div{flex:0 1 calc((100% - 56px)/3)}
+@media(max-width:900px){.stats .wrap>div{flex-basis:calc((100% - 28px)/2)}}
+@media(max-width:600px){.stats .wrap>div{flex-basis:100%}}
 .stats small{font-weight:700;letter-spacing:.04em;color:var(--mute);font-size:13px}
 .stats b{display:block;font-size:clamp(28px,2.4vw,40px);font-weight:800;color:var(--blue);line-height:1.2;margin:4px 0}
 .stats p{color:var(--mute);font-size:15px;max-width:30ch;margin:0 auto}
 .stats p a{color:var(--blue)}
+.stats a.lk{color:inherit;text-decoration:none}
 /* network */
 .net{background:var(--blue);color:#fff}
 .net h2,.net h3{color:#fff}
@@ -80,12 +84,16 @@ header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(-
 .addr{font-size:14px;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:12.5px;background:#eff6ff;color:var(--blue9);border-radius:999px;padding:2px 10px}
+.tags span.bd{background:#047857;color:#fff;font-weight:700}
+.tags span.hz{background:#b91c1c;color:#fff;font-weight:700}
 .tel{font-size:14px;font-weight:700;margin-top:auto;padding-top:4px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
 .feat div{background:rgba(255,255,255,.1);border-radius:8px;padding:22px}
 .feat p{color:#dbeafe;font-size:15px;margin-top:8px}
 /* services */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:36px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}}
 .svc div{border:1px solid var(--line);border-radius:8px;padding:22px;background:#fff}
 .svc p{color:var(--mute);font-size:15px;margin-top:8px}
 /* returns */
@@ -143,6 +151,34 @@ header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(-
 .apps b{display:block;color:var(--ink);font-size:15px}
 @media(max-width:900px){.rchead,.cols2{grid-template-columns:minmax(0,1fr)}.four,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.chips,.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.contactbox .two{grid-template-columns:minmax(0,1fr)}}
+/* class 9 dangerous goods */
+.dg{background:#0f1d3d;color:#fff}
+.dg h2,.dg h3{color:#fff}
+.dg .lead{color:#dbeafe;font-size:17px;margin-top:14px}
+.dg .badges span{background:var(--amber);color:#000}
+.dghead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.dghead img{border-radius:10px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.dgcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.dgcards div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:20px}
+.dgcards p{color:#cbd5e1;font-size:15px;margin-top:6px}
+.dgnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;text-align:center}
+.dgnums div{background:#fff;border-radius:8px;padding:20px 12px}
+.dgnums b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;color:var(--blue);line-height:1.1}
+.dgnums span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.dgrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:52px;align-items:center}
+.dgrow img{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.dgrow img.tall{aspect-ratio:auto;max-height:420px;width:auto;margin:0 auto}
+.dgrow h3{font-size:22px}
+.dgrow p{color:#dbeafe;margin-top:10px}
+.dgrow ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.dgrow li{padding-left:26px;position:relative;color:#e2e8f0;font-size:15.5px}
+.dgrow li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:3px;background:var(--amber)}
+.dgrow li b{color:#fff}
+.dgtbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.dgtbl td{padding:11px 12px;border-top:1px solid rgba(255,255,255,.14);vertical-align:top;color:#dbeafe}
+.dgtbl td:first-child{font-weight:700;color:#fff;white-space:nowrap;width:1%}
+@media(max-width:900px){.dghead,.dgrow{grid-template-columns:minmax(0,1fr)}.dgcards{grid-template-columns:repeat(2,minmax(0,1fr))}.dgnums{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrow .flip{order:-1}}
+@media(max-width:600px){.dgcards{grid-template-columns:minmax(0,1fr)}.dgtbl td:first-child{white-space:normal}}
 /* tours */
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:34px}
 .vids figure{margin:0}
@@ -185,7 +221,7 @@ footer a{text-decoration:none;display:block;padding:2px 0}
 <header>
   <div class="nav">
     <a href="#top" aria-label="iCargoEx home"><img src="img/logo.png" alt="iCargoEx"></a>
-    <nav aria-label="Main"><a href="#about">About</a><a href="#network">Network</a><a href="#services">Services</a><a href="#returns">Returns</a><a href="#repair">Repair Center</a><a href="#tours">Tours</a><a href="http://icargoex.com/login">Login</a></nav>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#network">Network</a><a href="#services">Services</a><a href="#hazmat">Hazmat</a><a href="#returns">Returns</a><a href="#repair">Repair Center</a><a href="#tours">Tours</a><a href="http://icargoex.com/login">Login</a></nav>
     <a class="btn amber" href="mailto:info@icargoex.com?subject=Request%20For%20Quote">Let's Talk</a>
   </div>
 </header>
@@ -205,6 +241,7 @@ footer a{text-decoration:none;display:block;padding:2px 0}
     <div>
       <p>Established in 2018 and headquartered in Atlanta, Georgia, iCargoEx has emerged as a major player in 3PL fulfillment services, with warehouses and operations across the U.S. and Mexico including Los Angeles, Sacramento, Atlanta &amp; Savannah GA, New Jersey, Chicago, Houston TX, Tampa FL, Tecate MX and Mexico City.</p>
       <p>We have been focused on serving our B2B and B2C customers to optimize their fulfillment, returns and distribution strategies and resources on a single system. We specialize in handling large items ranging from furniture, e-bikes and gun safes to industrial products and components. With a professional service team in the U.S., Mexico &amp; China, we're able to provide cross-border and door-to-door logistics solutions in the U.S. and Mexico.</p>
+      <p>We also offer Class 9 hazmat services, storing and shipping lithium batteries and other Class 9 dangerous goods (UN3480, UN3481, UN3556, UN3171) in line with U.S. DOT 49 CFR at six of our U.S. fulfillment centers, with hazmat-trained staff and FedEx Ground OP-950 certified shipping. <a href="#hazmat" style="color:var(--blue);font-weight:600">Learn more about our Class 9 DG warehouse</a>.</p>
       <h3 style="margin-top:26px">Trusted By Leading E-commerce Platforms</h3>
       <div class="plat"><span>eBay</span><span>Walmart</span><span>Wayfair</span><span>Chewy</span></div>
     </div>
@@ -230,6 +267,82 @@ footer a{text-decoration:none;display:block;padding:2px 0}
   <h2 class="center">Our Services</h2>
   <p class="sub center">Drayage, storage, small parcel shipping and LTL/FTL distribution, from the port to your customer's door.</p>
   <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band dg" id="hazmat"><div class="wrap">
+  <div class="dghead">
+    <div>
+      <div class="badges"><span>All Class 9</span><span>DOT 49 CFR</span><span>FedEx Ground OP-950</span><span>All staff trained</span></div>
+      <h2 style="font-size:clamp(30px,3.8vw,44px)">Class 9 Dangerous Goods Warehouse</h2>
+      <p class="lead">iCargoEx handles all Class 9 dangerous goods, such as lithium batteries (UN3480, UN3481) and battery-powered vehicles and equipment (UN3556, UN3171). Following U.S. DOT 49 CFR, we provide compliant receiving inspection, segregated storage, order fulfillment and emergency response at six of our U.S. fulfillment centers: Woodland and Fontana, CA; Houston, TX; Atlanta (Pendergrass), GA; Linden, NJ; and Lakeland, FL.</p>
+      <div class="ctas" style="margin-top:24px"><a class="btn amber" href="mailto:info@icargoex.com?subject=Class%209%20DG%20Warehouse%20Inquiry">Ask About DG Storage</a></div>
+    </div>
+    <img src="img/dg-cover.jpg" alt="Aerial view of the iCargoEx Class 9 dangerous goods warehouse" loading="lazy">
+  </div>
+  <div class="dgcards">
+    <div><h3>Segregated storage</h3><p>Independent fire compartment or dedicated battery zone, at least 5 m from combustible cargo.</p></div>
+    <div><h3>Environment control</h3><p>10–30 °C, relative humidity under 60%, with exhaust ventilation.</p></div>
+    <div><h3>Scope of goods</h3><p>All Class 9 dangerous goods, such as UN3480, UN3481, UN3556 and UN3171.</p></div>
+    <div><h3>Certified staff</h3><p>All warehouse supervisors and operators are hazmat-trained under DOT 49 CFR 172.704.</p></div>
+    <div><h3>Emergency response</h3><p>Explosion-proof isolation drums, vermiculite, SCBA, IR thermometers and a fire-response checklist.</p></div>
+    <div><h3>Carrier compliance</h3><p>FedEx Ground OP-950 Hazmat Shipper's Certification for every dangerous goods shipment.</p></div>
+  </div>
+  <div class="dgnums">
+    <div><b>10–30 °C</b><span>Temperature, away from sunlight and heat sources</span></div>
+    <div><b>&lt;60%</b><span>Relative humidity, with exhaust ventilation</span></div>
+    <div><b>≥5 m</b><span>Separation from cartons, plastics and other combustibles</span></div>
+    <div><b>≤2 tiers</b><span>Pallet stacking, total height within 2.5–3.0 m</span></div>
+  </div>
+  <div class="dgrow">
+    <img src="img/dg-battery-zone.jpg" alt="Lithium-ion battery storage area with danger signage and palletized inventory" loading="lazy">
+    <div>
+      <h3>Dedicated lithium-ion battery storage</h3>
+      <p>A designated area for lithium-ion battery inventory, with visible warning signage and organized pallet storage, so our team always recognizes the zone and follows its handling procedures.</p>
+      <ul>
+        <li><b>Every carton checked on receipt</b> for its Class 9 hazard label, UN number marking and ground-only lithium battery label. Shipping labels never cover them, and missing markings are reported and corrected.</li>
+        <li><b>Seal, pallet count and SKU verification</b> at the dock, with photos and driver sign-off on any discrepancy.</li>
+        <li><b>Recalled products</b> are stored floor-level in a single layer only, with no stacking.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="dgrow">
+    <div>
+      <h3>Ongoing temperature &amp; humidity monitoring</h3>
+      <p>Smart monitoring devices report temperature and relative humidity from multiple points in the facility, so the operations team can review readings and follow up on any change.</p>
+      <h3 style="margin-top:30px">FedEx Ground OP-950 hazmat shipper's certification</h3>
+      <table class="dgtbl"><tbody>
+        <tr><td>Electronic</td><td>Generated in FedEx shipping tools or validated hazmat software, with UN number, proper shipping name, class, packing group and a 24-hour emergency contact.</td></tr>
+        <tr><td>Laser printed</td><td>Never on a thermal label printer.</td></tr>
+        <tr><td>Authorized signature</td><td>Certifies classification, packaging, marking and labeling.</td></tr>
+        <tr><td>Hand to driver</td><td>Given directly to the FedEx Ground driver, not pouched on or in the package.</td></tr>
+        <tr><td>Kept 2 years</td><td>Digital or paper copy retained for at least two years.</td></tr>
+      </tbody></table>
+    </div>
+    <img class="tall flip" src="img/dg-monitor.jpg" alt="Smart thermometer app showing temperature and humidity readings across the warehouse" loading="lazy">
+  </div>
+  <div class="dgrow">
+    <img src="img/dg-drums.jpg" alt="Explosion-proof drums and vermiculite buckets staged for battery emergencies" loading="lazy">
+    <div>
+      <h3>Emergency preparedness</h3>
+      <p>Dedicated explosion-proof drums and related equipment are staged on site. Our procedures cover identifying and isolating damaged or abnormal batteries, employee safety, escalation and coordination with emergency responders.</p>
+      <ul>
+        <li><b>Damaged, leaking, swollen or hot batteries</b> are moved with non-ferrous tools into galvanized explosion-proof drums, buried in vermiculite and quarantined outdoors under observation.</li>
+        <li><b>Thermal runaway or fire:</b> alarm, 911 and evacuation come first. Only trained staff respond to small fires, cooling with water; large fires are left to the fire department.</li>
+        <li><b>After any incident,</b> remnants are checked with IR thermometers every 2 hours for at least 24 hours, the event is documented, staff are retrained and the SOP is updated.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="dgrow">
+    <div>
+      <h3>Personnel qualifications &amp; training</h3>
+      <p>Our hazmat employees have completed FedEx "Ship Safe, Ship Smart" training and passed its proficiency test, meeting 49 CFR Part 172.704 Subpart H for hazmat employees in ground transport. Recurrent training is completed within three years of each training anniversary.</p>
+      <ul>
+        <li><b>All warehouse supervisors and operators</b> have received hazmat training, with DOT Hazmat – Ground certificates on file.</li>
+        <li><b>Training is part of daily operations:</b> safe handling, shipment identification, proper labeling and following established procedures.</li>
+      </ul>
+    </div>
+    <img class="flip" src="img/dg-training.jpg" alt="iCargoEx team at hazmat training, with a safety data sheet station and trained-handler badges" loading="lazy">
+  </div>
 </div></section>
 
 <section class="band ret" id="returns"><div class="wrap">
@@ -375,7 +488,7 @@ footer a{text-decoration:none;display:block;padding:2px 0}
 
 <footer><div class="wrap">
   <div><img src="img/logo.png" alt="iCargoEx" style="height:24px;width:auto;margin-bottom:10px"><p>Fulfilling our promises to online sellers</p></div>
-  <div><h4>Product</h4><a href="#about">About</a><a href="#network">Network</a><a href="#services">Services</a><a href="#returns">Returns</a><a href="#repair">Repair Center</a></div>
+  <div><h4>Product</h4><a href="#about">About</a><a href="#network">Network</a><a href="#services">Services</a><a href="#hazmat">Class 9 Hazmat</a><a href="#returns">Returns</a><a href="#repair">Repair Center</a></div>
   <div><h4>Headquarters</h4><p>502 Valentine Industrial Parkway, Suite 200<br>Pendergrass, GA 30567</p></div>
   <div><h4>Contact</h4><p>info@icargoex.com</p></div>
 </div>
@@ -385,32 +498,32 @@ footer a{text-decoration:none;display:block;padding:2px 0}
 <script>
 {
 const S=[
- {r:"West Coast",code:"WL-CA",city:"Woodland, CA",area:"Sacramento",sq:220000,addr:"550 N Pioneer Ave, Suite 400, Woodland, CA 95776",tags:["Cross-dock","61 loading docks","Daily FedEx & UPS"],tel:"916-512-9296"},
- {r:"West Coast",code:"ND-CA",city:"Fontana, CA",area:"Los Angeles",sq:70000,addr:"10746 Commerce Way, Suite B, Fontana, CA 92337",tags:["15 loading docks","24/7 secure yard","Returns & rework"],tel:"626-500-9889"},
+ {r:"West Coast",hz:1,code:"WL-CA",city:"Woodland, CA",area:"Sacramento",sq:220000,addr:"550 N Pioneer Ave, Suite 400, Woodland, CA 95776",tags:["Cross-dock","61 loading docks","Daily FedEx & UPS"],tel:"916-512-9296"},
+ {r:"West Coast",hz:1,code:"ND-CA",city:"Fontana, CA",area:"Los Angeles",sq:70000,addr:"10746 Commerce Way, Suite B, Fontana, CA 92337",tags:["15 loading docks","24/7 secure yard","Returns & rework"],tel:"626-500-9889"},
  {r:"West Coast",code:"TK1-CA",city:"Tecate, CA",area:"U.S.–Mexico border",sq:10000,addr:"24024 Humphries Road, Bldg #2, Tecate, CA 91980",tags:["Cross-border","Bonded"]},
  {r:"Central",code:"TS-CHI",city:"Joliet, IL",area:"Chicago",sq:140000,addr:"3499 S Chicago St, Joliet, IL 60436",tags:["Midwest"]},
- {r:"Central",code:"NL-TX",city:"Houston, TX",area:"Houston",sq:130000,addr:"7207-7211 North Loop East, Houston, TX 77028",tags:["Gulf Coast"],tel:"725-216-8580"},
- {r:"East Coast",code:"BC-GA",city:"Pendergrass, GA",area:"Atlanta · Headquarters",sq:175000,addr:"502 Valentine Industrial Parkway, Suite 200, Pendergrass, GA 30567",tags:["Large & oversized","Daily FedEx & UPS"],tel:"470-760-8113"},
+ {r:"Central",hz:1,code:"NL-TX",city:"Houston, TX",area:"Houston",sq:130000,addr:"7207-7211 North Loop East, Houston, TX 77028",tags:["Gulf Coast"],tel:"725-216-8580"},
+ {r:"East Coast",hz:1,code:"BC-GA",city:"Pendergrass, GA",area:"Atlanta · Headquarters",sq:175000,addr:"502 Valentine Industrial Parkway, Suite 200, Pendergrass, GA 30567",tags:["Large & oversized","Daily FedEx & UPS"],tel:"470-760-8113"},
  {r:"East Coast",code:"DS-GA",city:"Savannah, GA",area:"Savannah",sq:200000,addr:"101 Landmark Blvd, Suite 100, Savannah, GA 31405",tags:["Southeast"]},
- {r:"East Coast",code:"LL-FL",city:"Lakeland, FL",area:"Tampa area",sq:80000,addr:"2025 W Memorial Blvd, Suite 200, Lakeland, FL 33815",tags:["Florida"]},
- {r:"East Coast",code:"LD-NJ",city:"Linden, NJ",area:"New York / New Jersey",sq:200000,addr:"1600 Lower Rd, Linden, NJ 07036",tags:["Northeast"],tel:"908-266-0470"},
- {r:"Mexico",code:"TEC-MX",city:"Tecate, B.C.",area:"Baja California",addr:"Encinos 130, Parque Industrial, Tecate, B.C.",tags:["IMMEX","T86 bonded","Cross-border"],mail:"juliana@mexus.me"},
+ {r:"East Coast",hz:1,code:"LL-FL",city:"Lakeland, FL",area:"Tampa area",sq:80000,addr:"2025 W Memorial Blvd, Suite 200, Lakeland, FL 33815",tags:["Florida"]},
+ {r:"East Coast",hz:1,code:"LD-NJ",city:"Linden, NJ",area:"New York / New Jersey",sq:200000,addr:"1600 Lower Rd, Linden, NJ 07036",tags:["Northeast"],tel:"908-266-0470"},
+ {r:"Mexico",bd:1,code:"TEC-MX",city:"Tecate, B.C.",area:"Baja California",addr:"Encinos 130, Parque Industrial, Tecate, B.C.",tags:["IMMEX","Cross-border"],mail:"juliana@mexus.me"},
  {r:"Mexico",code:"CDMX",city:"Mexico City",area:"Final mile in Mexico",tags:["Mercado Libre","Mexico FBA"]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const us=S.filter(s=>s.sq),total=us.reduce((a,s)=>a+s.sq,0),max=Math.max(...us.map(s=>s.sq));
 document.getElementById("herocards").innerHTML=[["97%","US Coverage"],[us.length,"U.S. Fulfillment Centers"],[(total/1e6).toFixed(1)+"M+","Sq Ft Warehouse Space"],["2","Mexico Locations"]].map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("");
-document.getElementById("stats").innerHTML=[["COVERAGE","97%","of continental U.S.A covered by FedEx, UPS, and other major LTL carriers"],["FULFILLMENT CENTERS",us.length+" + 2","fulfillment centers in the U.S., plus Tecate and Mexico City in Mexico"],["SPECIALIZATION","Large Items","Specialized in handling furniture, e-bikes and other large items for e-commerce sellers"],["RETURNS","Return & Rework","Processing returns or rework inventory by exporting tariff-free to our Mexico border factory under IMMEX"]].map(s=>`<div><small>${esc(s[0])}</small><b>${esc(s[1])}</b><p>${esc(s[2])}</p></div>`).join("");
+document.getElementById("stats").innerHTML=[["COVERAGE","97%","of continental U.S.A covered by FedEx, UPS, and other major LTL carriers"],["FULFILLMENT CENTERS",us.length+" + 2","fulfillment centers in the U.S., plus Tecate and Mexico City in Mexico"],["SPECIALIZATION","Large Items","Specialized in handling furniture, e-bikes and other large items for e-commerce sellers"],["HAZMAT","Class 9 DG","Lithium batteries and other Class 9 dangerous goods handled at 6 U.S. fulfillment centers, DOT 49 CFR compliant"],["RETURNS","Return & Rework","Processing returns or rework inventory by exporting tariff-free to our Mexico border factory under IMMEX"]].map(s=>`<div><small>${esc(s[0])}</small><b>${esc(s[1])}</b><p>${esc(s[2])}</p></div>`).join("");
 const regions=[...new Set(S.map(s=>s.r))];
-document.getElementById("regions").innerHTML=regions.map(r=>`<div class="region"><h3>${esc(r)}</h3><div class="grid">${S.filter(s=>s.r===r).map(s=>`<article class="site"><div class="top"><h4>${esc(s.city)}</h4><span class="code">${esc(s.code)}</span></div><div class="addr" style="margin-top:-4px">${esc(s.area)}</div>${s.sq?`<div class="sq"><span>${s.sq.toLocaleString("en-US")} sq ft</span><span class="meter"><i style="width:${(s.sq/max*100).toFixed(0)}%"></i></span></div>`:""}${s.addr?`<div class="addr">${esc(s.addr)}</div>`:""}<div class="tags">${s.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${s.tel?`<div class="tel">${esc(s.tel)}</div>`:s.mail?`<div class="tel">${esc(s.mail)}</div>`:""}</article>`).join("")}</div></div>`).join("");
+document.getElementById("regions").innerHTML=regions.map(r=>`<div class="region"><h3>${esc(r)}</h3><div class="grid">${S.filter(s=>s.r===r).map(s=>`<article class="site"><div class="top"><h4>${esc(s.city)}</h4><span class="code">${esc(s.code)}</span></div><div class="addr" style="margin-top:-4px">${esc(s.area)}</div>${s.sq?`<div class="sq"><span>${s.sq.toLocaleString("en-US")} sq ft</span><span class="meter"><i style="width:${(s.sq/max*100).toFixed(0)}%"></i></span></div>`:""}${s.addr?`<div class="addr">${esc(s.addr)}</div>`:""}<div class="tags">${s.hz?'<span class="hz">Class 9 Hazmat</span>':''}${s.bd?'<span class="bd">T86 Bonded</span>':''}${s.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${s.tel?`<div class="tel">${esc(s.tel)}</div>`:s.mail?`<div class="tel">${esc(s.mail)}</div>`:""}</article>`).join("")}</div></div>`).join("");
 const V=[
  ["Drayage","Container pickup from the Ports of Los Angeles and Long Beach and delivery to our warehouses, including cross-border drayage to Tijuana, Mexicali and Tecate."],
  ["Storage","Pallet and floor storage for cartons through large and oversized freight, in secure facilities."],
  ["B2C Fulfillment","Pick, pack and ship for online orders by FedEx and UPS, with daily drop trailers at our larger buildings."],
  ["B2B & LTL/FTL Distribution","Retail and wholesale orders shipped by major LTL carriers or full truckload, nationwide."],
  ["FBA Storage & Transshipping","Hold inventory with us and send it on to Amazon fulfillment centers when you need it."],
+ ["Class 9 Dangerous Goods","Lithium batteries and other Class 9 goods stored in a dedicated battery zone and shipped with FedEx Ground OP-950 certification, by hazmat-trained staff."],
  ["Returns & Repair","Returns processing, inspection, battery and parts replacement, restocking, and full repair at the Mexus Repair Center in Tijuana."],
- ["Local Delivery","Our own dry van trucks for local delivery and transfers between buildings."],
  ["U.S.–Mexico Cross-Border","IMMEX certified, T86 bonded warehousing in Tecate, and door-to-door service to Mexico City for Mercado Libre and Mexico FBA sellers."]
 ];
 document.getElementById("svc").innerHTML=V.map(v=>`<div><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></div>`).join("");
