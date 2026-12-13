@@ -104,7 +104,9 @@ header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(-
 .flow div::after{content:"";position:absolute;top:22px;left:46px;right:0;height:3px;background:var(--amber)}
 .flow div:last-child::after{display:none}
 .flow p{color:var(--mute);font-size:15px;margin-top:6px}
-.retgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:52px;align-items:start}
+.retgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:52px;align-items:start}
+.retgrid ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+@media(max-width:700px){.retgrid ul{grid-template-columns:minmax(0,1fr)}}
 .retgrid ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
 .retgrid li{padding-left:28px;position:relative}
 .retgrid li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:3px;background:var(--amber)}
@@ -112,7 +114,7 @@ header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(-
 .retgrid img{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover}
 .note{margin-top:18px;background:#fff;border-left:4px solid var(--blue);padding:14px 16px;font-size:15px;border-radius:0 6px 6px 0}
 .rc{background:#fff}
-.rchead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.rchead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .badges span{background:var(--blue9);color:#fff;font-size:12.5px;font-weight:700;border-radius:4px;padding:4px 10px}
 .rc h2{font-size:clamp(30px,3.8vw,44px)}
@@ -123,6 +125,7 @@ header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(-
 .four p{color:var(--mute);font-size:15px;margin-top:6px}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .chips span{border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-weight:600;font-size:15px;background:var(--gray)}
+.rcimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .contactbox{background:var(--blue9);color:#fff;border-radius:10px;padding:26px;display:grid;gap:16px}
 .contactbox h3{color:#fff}
 .contactbox .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -221,7 +224,7 @@ footer a{text-decoration:none;display:block;padding:2px 0}
 <header>
   <div class="nav">
     <a href="#top" aria-label="iCargoEx home"><img src="img/logo.png" alt="iCargoEx"></a>
-    <nav aria-label="Main"><a href="#about">About</a><a href="#network">Network</a><a href="#services">Services</a><a href="#hazmat">Hazmat</a><a href="#returns">Returns</a><a href="#repair">Repair Center</a><a href="#tours">Tours</a><a href="http://icargoex.com/login">Login</a></nav>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#network">Network</a><a href="#services">3PL</a><a href="#hazmat">Hazmat</a><a href="#repair">Return &amp; Repair</a><a href="#tours">Tours</a><a href="#team">Team</a></nav>
     <a class="btn amber" href="mailto:info@icargoex.com?subject=Request%20For%20Quote">Let's Talk</a>
   </div>
 </header>
@@ -229,14 +232,14 @@ footer a{text-decoration:none;display:block;padding:2px 0}
 <section class="hero" id="top"><div class="wrap">
   <div>
     <h1>Professional <span>Fulfillment</span> Solutions</h1>
-    <p>Let us handle your logistics so you can focus on growing your business. Complete B2C and B2B fulfillment and returns with nationwide coverage.</p>
+    <p>Let us handle your logistics so you can focus on growing your business. Complete B2C and B2B 3PL services with nationwide coverage.</p>
     <div class="ctas"><a class="btn amber" href="mailto:info@icargoex.com?subject=Request%20For%20Quote">Talk To An Expert</a><a class="btn blue" href="#about">Learn More</a></div>
   </div>
   <div class="cards" id="herocards"></div>
 </div></section>
 
 <section class="band" id="about"><div class="wrap">
-  <h2 class="center">About iCargoEx Inc.</h2>
+  <h2 class="center">About iCargoEx</h2>
   <div class="about" style="margin-top:36px">
     <div>
       <p>Established in 2018 and headquartered in Atlanta, Georgia, iCargoEx has emerged as a major player in 3PL fulfillment services, with warehouses and operations across the U.S. and Mexico including Los Angeles, Sacramento, Atlanta &amp; Savannah GA, New Jersey, Chicago, Houston TX, Tampa FL, Tecate MX and Mexico City.</p>
@@ -345,33 +348,6 @@ footer a{text-decoration:none;display:block;padding:2px 0}
   </div>
 </div></section>
 
-<section class="band ret" id="returns"><div class="wrap">
-  <h2 class="center">Returns &amp; Return Services</h2>
-  <p class="sub center">Turn returns back into sellable inventory. We receive, inspect, repair and restock returned goods at our U.S. warehouses, so you recover more value and your customers get faster refunds and replacements.</p>
-  <div class="flow">
-    <div><h3>Receive</h3><p>Customer and carrier returns are received, counted and logged against your order or RMA, with photos of any damage.</p></div>
-    <div><h3>Inspect &amp; sort</h3><p>Each item is checked and sorted as resellable, needs repair or rework, or not resellable, following your rules.</p></div>
-    <div><h3>Repair &amp; repack</h3><p>We replace batteries, parts and accessories you supply, repackage and relabel, so items are ready to sell again.</p></div>
-    <div><h3>Restock or ship</h3><p>Good stock goes back on the shelf for your next order. Other items ship back to you, to a vendor, or for recycling as you direct.</p></div>
-  </div>
-  <div class="retgrid">
-    <div>
-      <h3>What we handle</h3>
-      <ul>
-        <li><b>Receiving returns or rework shipments</b> at our California border processing warehouse and Mexico border factory, for B2C and B2B customers</li>
-        <li><b>Inspection and grading</b> with photos, so you can decide what to resell, repair or write off</li>
-        <li><b>Rework and battery replacement</b>: we open original cartons, swap defective batteries or parts for the replacements you send, and reseal</li>
-        <li><b>Repackaging</b> with industry-leading <a href="#repair">AIR-PAQ</a> air-column solutions, and <b>relabeling</b>, to get returned items back to sellable condition</li>
-        <li><b>Spare parts fulfillment</b> to your customers, so issues are fixed without a full return</li>
-        <li><b>Product repair and refurbishment</b> at the IMMEX-certified Mexus Repair Center in Tijuana, for larger repair programs (<a href="#repair">see below</a>)</li>
-        <li><b>Return to vendor or recycling</b> for items that can't be resold, as you direct</li>
-      </ul>
-      <p class="note">Returns are handled at our U.S. fulfillment centers, including Fontana (Los Angeles), Woodland (Sacramento) and Atlanta. Tell us your volume and product type for a quote.</p>
-    </div>
-    <img src="img/mexus-factory.jpg" alt="Mexus border factory and processing facility in Mexico">
-  </div>
-</div></section>
-
 <section class="band rc" id="repair"><div class="wrap">
   <div class="rchead">
     <div>
@@ -379,13 +355,7 @@ footer a{text-decoration:none;display:block;padding:2px 0}
       <h2>U.S.–Mexico Border <span>Product Refurbishment and Repair Services</span></h2>
       <p class="lead">Fast, professional, low-cost repair and refurbishment for U.S. fulfillment warehouses and cross-border sellers, through our sister company Mexus. Returns and defective goods don't have to sit in your warehouse, go back to China, or be sold off at a loss. Send them to the Mexus industrial park in Tijuana, right on the U.S.–Mexico border, for repair, refurbishment, relabeling and repackaging, then back on sale from a border warehouse or a Los Angeles warehouse.</p>
     </div>
-    <div class="contactbox">
-      <h3>Contact us for a free assessment</h3>
-      <div class="two">
-        <div><small>Executive Partner · Mexus</small><b>Toby Larocque</b><p>toby@mexus.me<br>805-757-4999</p></div>
-        <div><small>Senior Sales Manager · Mexus</small><b>Erik Larsen</b><p>erik@mexus.me<br>801-836-7003</p></div>
-      </div>
-    </div>
+    <img class="rcimg" src="img/mexus-factory.jpg" alt="Mexus factory building in the Tijuana border industrial park" loading="lazy">
   </div>
   <div class="four">
     <div><h3>Fast</h3><p>Next to Southern California's warehouse hub. Our own trucks cross the border, so turnaround is measured in days.</p></div>
@@ -487,12 +457,12 @@ footer a{text-decoration:none;display:block;padding:2px 0}
 </div></section>
 
 <footer><div class="wrap">
-  <div><img src="img/logo.png" alt="iCargoEx" style="height:24px;width:auto;margin-bottom:10px"><p>Fulfilling our promises to online sellers</p></div>
-  <div><h4>Product</h4><a href="#about">About</a><a href="#network">Network</a><a href="#services">Services</a><a href="#hazmat">Class 9 Hazmat</a><a href="#returns">Returns</a><a href="#repair">Repair Center</a></div>
-  <div><h4>Headquarters</h4><p>502 Valentine Industrial Parkway, Suite 200<br>Pendergrass, GA 30567</p></div>
-  <div><h4>Contact</h4><p>info@icargoex.com</p></div>
+  <div><img src="img/logo.png" alt="iCargoEx" style="height:24px;width:auto;margin-bottom:10px"><p>Deliver More Than You Expected!</p></div>
+  <div><h4>Product</h4><a href="#about">About</a><a href="#network">Network</a><a href="#services">3PL</a><a href="#hazmat">Class 9 Hazmat</a><a href="#repair">Return &amp; Repair</a></div>
+  <div><h4>Headquarters</h4><p>502 Valentine Industrial Parkway Ext, Suite 200<br>Pendergrass, GA 30567</p></div>
+  <div><h4>Contact</h4><p>info@icargoex.com<br>Phone: 470-760-8113</p></div>
 </div>
-<div class="wrap copy">© 2026 iCargoEx Inc. All rights reserved.</div>
+<div class="wrap copy">© 2018-2026 iCargoEx Inc. All rights reserved.</div>
 </footer>
 
 <script>
@@ -503,7 +473,7 @@ const S=[
  {r:"West Coast",code:"TK1-CA",city:"Tecate, CA",area:"U.S.–Mexico border",sq:10000,addr:"24024 Humphries Road, Bldg #2, Tecate, CA 91980",tags:["Cross-border","Bonded"]},
  {r:"Central",code:"TS-CHI",city:"Joliet, IL",area:"Chicago",sq:140000,addr:"3499 S Chicago St, Joliet, IL 60436",tags:["Midwest"]},
  {r:"Central",hz:1,code:"NL-TX",city:"Houston, TX",area:"Houston",sq:130000,addr:"7207-7211 North Loop East, Houston, TX 77028",tags:["Gulf Coast"],tel:"725-216-8580"},
- {r:"East Coast",hz:1,code:"BC-GA",city:"Pendergrass, GA",area:"Atlanta · Headquarters",sq:175000,addr:"502 Valentine Industrial Parkway, Suite 200, Pendergrass, GA 30567",tags:["Large & oversized","Daily FedEx & UPS"],tel:"470-760-8113"},
+ {r:"East Coast",hz:1,code:"BC-GA",city:"Pendergrass, GA",area:"Atlanta · Headquarters",sq:175000,addr:"502 Valentine Industrial Parkway Ext, Suite 200, Pendergrass, GA 30567",tags:["Large & oversized","Daily FedEx & UPS"],tel:"470-760-8113"},
  {r:"East Coast",code:"DS-GA",city:"Savannah, GA",area:"Savannah",sq:200000,addr:"101 Landmark Blvd, Suite 100, Savannah, GA 31405",tags:["Southeast"]},
  {r:"East Coast",hz:1,code:"LL-FL",city:"Lakeland, FL",area:"Tampa area",sq:80000,addr:"2025 W Memorial Blvd, Suite 200, Lakeland, FL 33815",tags:["Florida"]},
  {r:"East Coast",hz:1,code:"LD-NJ",city:"Linden, NJ",area:"New York / New Jersey",sq:200000,addr:"1600 Lower Rd, Linden, NJ 07036",tags:["Northeast"],tel:"908-266-0470"},
